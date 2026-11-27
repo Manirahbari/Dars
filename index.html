@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کنفرانس فصل نهم | ارتباطات: مهارت‌های زبان</title>
+<style>
+:root{
+  --ink:#202B3C;
+  --muted:#697586;
+  --paper:#FFFFFF;
+  --bg:#F2F4F7;
+  --accent:#315B83;
+  --accent-dark:#213F5D;
+  --accent-soft:#EAF0F6;
+  --line:#DCE2E9;
+  --gold:#B68B50;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Tahoma,"Vazirmatn",Arial,sans-serif;line-height:2;
+}
+header{
+  background:linear-gradient(128deg,#17263A 0%,#263F5D 58%,#365E7E 100%);
+  color:#fff;padding:56px 24px 52px;position:relative;overflow:hidden;
+  border-bottom:4px solid var(--gold);
+}
+header:before{
+  content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  border:1px solid #ffffff20;left:-150px;top:-245px;
+  box-shadow:0 0 0 38px #ffffff08,0 0 0 82px #ffffff06;
+}
+header:after{
+  content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff18;
+  border-radius:50%;right:-85px;bottom:-120px;
+}
+header .wrap,main,footer{max-width:980px;margin-left:auto;margin-right:auto;position:relative}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.55;margin:0 0 15px;max-width:800px;position:relative}
+.subtitle{color:#DCE5EF;font-size:1.06rem;margin:0;max-width:800px}
+main{padding:32px 18px 48px}
+.progress{height:5px;background:#DCE2E9;border-radius:10px;overflow:hidden;margin:0 0 22px}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.slide{
+  display:none;background:var(--paper);border:1px solid var(--line);
+  border-radius:22px;padding:clamp(24px,4.5vw,48px);
+  box-shadow:0 16px 42px #1D2D400D;min-height:470px;scroll-margin-top:16px;
+}
+.slide.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kicker{
+  color:var(--accent);font-weight:bold;font-size:.88rem;display:inline-block;
+  background:var(--accent-soft);padding:4px 14px;border-radius:7px;
+  border-right:3px solid var(--gold);margin-bottom:9px;
+}
+h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.6;margin:4px 0 20px;color:#1D2B3D}
+h3{font-size:1.08rem;color:var(--accent);margin:18px 0 6px}
+p{margin:9px 0}
+ul,ol{padding-right:25px;margin:10px 0}
+li{padding:3px 0}
+li::marker{color:var(--gold)}
+.callout{
+  background:#F3F6F9;border-right:4px solid var(--gold);
+  padding:16px 20px;border-radius:10px;margin:22px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:20px 0}
+.tile{
+  border:1px solid var(--line);border-radius:13px;padding:17px;
+  background:linear-gradient(145deg,#FFFFFF,#F8FAFC);
+}
+.tile strong{color:var(--accent);display:block;margin-bottom:5px}
+.num{
+  display:inline-grid;place-items:center;width:29px;height:29px;border-radius:8px;
+  background:var(--accent-soft);color:var(--accent);font-weight:bold;margin-left:7px;
+}
+.small{font-size:.9rem;color:var(--muted)}
+.source-note{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+.navline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+#counter{color:var(--muted);font-size:.9rem;font-weight:bold}
+button{
+  border:1px solid var(--accent);border-radius:10px;padding:10px 23px;
+  background:var(--accent);color:white;font:inherit;font-size:.92rem;
+  cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s;
+  box-shadow:0 4px 12px #203B570F;
+}
+button:hover{background:var(--accent-dark);transform:translateY(-1px)}
+button.secondary{background:#fff;color:var(--accent);border-color:var(--line)}
+button:disabled{cursor:default;transform:none;box-shadow:none}
+.toc{
+  background:linear-gradient(145deg,#F8FAFC,#F0F4F8);
+  border:1px solid #D7E0E9;border-radius:16px;padding:20px 24px;
+  margin:0 0 30px;
+}
+.toc h3{
+  margin:0 0 12px;font-size:1.12rem;color:#203B57;
+  padding-bottom:9px;border-bottom:1px solid #DCE3EA;
+}
+.toc ol{columns:2;column-gap:35px;margin:0}
+.toc li{break-inside:avoid;padding:3px 0}
+.toc a{color:#315B83;text-decoration:none;transition:color .15s}
+.toc a:hover{text-decoration:underline;color:#1D3D5C}
+footer{margin-bottom:25px;padding:0 18px;text-align:center}
+.credit{font-size:11px;letter-spacing:.3px;color:#8993A0;margin-top:8px}
+@media(max-width:600px){
+ header{padding:40px 21px 36px}
+ main{padding:18px 12px 35px}
+ .toc ol{columns:1}
+ .slide{min-height:0;padding:24px 20px;border-radius:16px}
+ .navline{position:relative}
+ button{padding:9px 17px}
+}
+@media print{
+ body{background:white}
+ header{padding:22px}
+ main{padding:10px}
+ .progress,.navline{display:none!important}
+ .slide{display:block!important;box-shadow:none;border:0;border-bottom:1px solid #ddd;border-radius:0;min-height:0;page-break-after:always;padding:22px}
+ footer{page-break-before:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+<h1>فصل نهم: ارتباطات؛ مهارت‌های زبان</h1>
+  <p class="subtitle">خلاصه و ارائه‌ای درباره جایگاه زبان، برنامه‌ریزی آموزش مهارت‌ها، آمادگی خواندن، گوش دادن و نوشتن در دوره ابتدایی</p>
+</div>
+</header>
+<main>
+<div class="progress"><span id="bar"></span></div>
+ <section class="slide active" id="s1">
+  <section class="toc">
+  <h3>فهرست ارائه</h3>
+  <ol>
+   <li><a href="#s1" onclick="event.preventDefault();go(0)">مقدمه و اهمیت زبان</a></li>
+   <li><a href="#s2" onclick="event.preventDefault();go(1)">ویژگی‌های برنامه جدید</a></li>
+   <li><a href="#s3" onclick="event.preventDefault();go(2)">هدف‌های کلی آموزش زبان</a></li>
+   <li><a href="#s4" onclick="event.preventDefault();go(3)">یکپارچگی مهارت‌ها</a></li>
+   <li><a href="#s5" onclick="event.preventDefault();go(4)">برنامه‌ریزی درسی</a></li>
+   <li><a href="#s6" onclick="event.preventDefault();go(5)">هدف‌های آموزش خواندن</a></li>
+   <li><a href="#s7" onclick="event.preventDefault();go(6)">آمادگی کودک برای خواندن</a></li>
+   <li><a href="#s8" onclick="event.preventDefault();go(7)">مهارت گوش دادن</a></li>
+   <li><a href="#s9" onclick="event.preventDefault();go(8)">راهکارهای تقویت گوش دادن</a></li>
+   <li><a href="#s10" onclick="event.preventDefault();go(9)">جایگاه نوشتن</a></li>
+   <li><a href="#s11" onclick="event.preventDefault();go(10)">جمع‌بندی نکات فصل</a></li>
+  </ol>
+ </section>
+
+  <div class="kicker">اسلاید ۱ | مقدمه</div>
+  <h2>زبان؛ ابزار ارتباط و مشارکت اجتماعی</h2>
+  <p>برقراری ارتباط با دیگران از سنین پایین آغاز می‌شود و با رشد کودک، اهمیت آن در زندگی فردی و اجتماعی بیشتر می‌گردد. توانایی استفاده مؤثر از زبان، پیش‌نیاز درک دیگران و همکاری با آنان در موقعیت‌های گوناگون است.</p>
+  <p>زبان فقط وسیله انتقال پیام نیست؛ با تفکر و رفتار کودک نیز ارتباط دارد و در شکل‌گیری شخصیت و مشارکت اجتماعی او نقش مهمی ایفا می‌کند.</p>
+  <div class="callout"><strong>نکته محوری فصل:</strong> مهارت‌های گوش دادن، سخن گفتن، خواندن و نوشتن باید به‌صورت مرتبط و هماهنگ آموزش داده شوند؛ زیرا هرکدام در رشد و تقویت مهارت‌های دیگر اثر دارند.</div>
+  <p class="small">مبنای این بخش: صفحات ۸۹ تا ۹۱</p>
+  
+ </section>
+
+ <section class="slide" id="s2">
+  <div class="kicker">اسلاید ۲ | برنامه جدید</div>
+  <h2>ویژگی‌های عمده برنامه جدید مهارت‌های زبان</h2>
+  <ul>
+   <li>توسعه توانایی‌های زبانی در مدارس ابتدایی نباید اتفاقی باشد؛ برنامه باید دقیق و متناسب با امکانات و توانایی‌های هر کودک طراحی شود.</li>
+   <li>آموزش زبان می‌تواند بر فعالیت‌های روزانه و طبیعی کودک تکیه کند و در صورت نیاز، به شکل منظم و برنامه‌ریزی‌شده نیز اجرا شود.</li>
+   <li>در برنامه جدید، مهارت‌های زبان در همه مراحل برنامه‌های درسی مورد توجه قرار می‌گیرند و به یک درس محدود نمی‌شوند.</li>
+   <li>یادگیری باید به موقعیت‌های واقعی زندگی و نیازهای ارتباطی کودک پیوند بخورد.</li>
+  </ul>
+  <div class="callout">تفاوت مهم: آموزش مهارت‌های زبان هم می‌تواند در جریان فعالیت‌های طبیعی روزانه اتفاق بیفتد و هم در قالب دوره‌ها و فعالیت‌های هدفمند و از پیش تعیین‌شده دنبال شود.</div>
+  <p class="small">مبنای این بخش: صفحات ۹۰ و ۹۱</p>
+ </section>
+
+ <section class="slide" id="s3">
+  <div class="kicker">اسلاید ۳ | هدف‌های کلی</div>
+  <h2>هدف‌های کلی آموزش مهارت‌های زبان</h2>
+  <p>برنامه آموزش زبان باید به رشد هماهنگ چهار مهارت اصلی کمک کند:</p>
+  <div class="grid">
+   <div class="tile"><strong><span class="num">۱</span>گوش دادن</strong>دریافت دقیق پیام، توجه به سخنان دیگران و درک اطلاعات شنیده‌شده.</div>
+   <div class="tile"><strong><span class="num">۲</span>سخن گفتن</strong>بیان روشن و درست افکار و نیازها و برقراری ارتباط با دیگران.</div>
+   <div class="tile"><strong><span class="num">۳</span>خواندن</strong>درک مطالب، گسترش تجربه و کسب اطلاعات از منابع گوناگون.</div>
+   <div class="tile"><strong><span class="num">۴</span>نوشتن</strong>بیان و ثبت افکار و پیام‌ها و استفاده درست از نوشتار در موقعیت‌های واقعی.</div>
+  </div>
+  <p>در کنار این مهارت‌ها، برنامه به فهم و شناخت واژه‌ها، توسعه نگرش‌ها و علاقه‌ها و افزایش توانایی استفاده از منابع اطلاعاتی نیز توجه دارد.</p>
+  <p class="small">مبنای این بخش: صفحات ۹۰ تا ۹۴</p>
+ </section>
+
+ <section class="slide" id="s4">
+  <div class="kicker">اسلاید ۴ | پیوستگی مهارت‌ها</div>
+  <h2>یکپارچگی و پیوستگی مهارت‌های زبان</h2>
+  <p>مهارت‌های زبان از یکدیگر جدا نیستند. کودک ممکن است پیش از آنکه نوشتن یا خواندن را بیاموزد، گوش دادن و سخن گفتن را تجربه کرده باشد؛ اما رشد هر مهارت به تقویت مهارت‌های دیگر نیز وابسته است.</p>
+  <ul>
+   <li>فعالیت‌های زبانی معمولاً همراه با یکدیگر رخ می‌دهند.</li>
+   <li>گوش دادن و سخن گفتن، زمینه ارتباط و تبادل افکار را فراهم می‌کنند.</li>
+   <li>خواندن و نوشتن نیز با درک واژه‌ها، معنا و بیان اندیشه ارتباط دارند.</li>
+   <li>آموزش مؤثر، میان این مهارت‌ها پیوند برقرار می‌کند و آن‌ها را جدا از هم و به‌صورت پراکنده آموزش نمی‌دهد.</li>
+  </ul>
+  <div class="callout">برای معلم، نتیجه عملی این است که فعالیت‌های کلاسی را طوری طراحی کند که دانش‌آموز در یک موقعیت معنادار، از چند مهارت زبانی استفاده کند.</div>
+  <p class="small">مبنای این بخش: صفحات ۹۲ و ۹۳</p>
+ </section>
+
+ <section class="slide" id="s5">
+  <div class="kicker">اسلاید ۵ | طراحی برنامه</div>
+  <h2>اصول برنامه‌ریزی درسی برای رشد مهارت‌های زبان</h2>
+  <p>برنامه درسی نباید فقط به کتاب درسی محدود شود. متن بر استفاده از منابع متنوع و پیوند دادن آموزش رسمی با تجربه‌های واقعی زندگی تأکید می‌کند.</p>
+  <h3>منابع و ابزارهای پیشنهادی در متن</h3>
+  <ul>
+   <li>کتاب‌های درسی، کتاب‌های داستانی، مجله‌ها، روزنامه‌ها، کتاب‌های مرجع و کتابخانه مدرسه</li>
+   <li>پوسترها، نمودارها، تصویرها، وسایل صوتی و تصویری، رادیو و تلویزیون</li>
+   <li>شبکه‌های اطلاعاتی، گزارش‌های خبری، سخنرانی‌ها و نمایش‌نامه‌ها</li>
+   <li>کتابخانه‌ها، فرهنگ‌سراها، موزه‌ها و دیگر منابع آموزشی محلی و اجتماعی</li>
+  </ul>
+  <p>برنامه‌ریزی باید با توجه به نیاز، توانایی، تجربه قبلی و سطح رشد کودک انجام شود و برای تمرین و پیشرفت مهارت‌ها فرصت کافی فراهم کند.</p>
+  <p class="small">مبنای این بخش: صفحات ۹۳ و ۹۴</p>
+ </section>
+
+ <section class="slide" id="s6">
+  <div class="kicker">اسلاید ۶ | آموزش خواندن</div>
+  <h2>هدف‌های برنامه آموزش خواندن</h2>
+  <p>در برنامه جدید، خواندن تنها به تلفظ واژه‌ها یا انجام تمرین‌های کتاب محدود نیست. هدف، گسترش توانایی خواندن و استفاده از آن برای یادگیری و زندگی است.</p>
+  <ul>
+   <li>افزایش علاقه و لذت بردن از خواندن و غنی‌تر کردن تجربه کودک</li>
+   <li>گسترش واژگان و بهبود درک معنا و محتوای متن</li>
+   <li>تقویت تفکر، تحلیل و نقد افکار</li>
+   <li>توانایی کسب اطلاعات از منابع معتبر و مناسب</li>
+   <li>استفاده از خواندن برای یادگیری موضوعات درسی و نیازهای زندگی</li>
+   <li>توسعه شناخت ساختار زبان و واژه‌ها</li>
+  </ul>
+  <div class="callout">خواندن زمانی اثربخش‌تر است که کودک بتواند از آن برای فهمیدن، پرسیدن، اندیشیدن و به‌دست آوردن اطلاعات استفاده کند.</div>
+  <p class="small">مبنای این بخش: صفحه ۹۴ و ادامه بحث در صفحات بعدی</p>
+ </section>
+
+ <section class="slide" id="s7">
+  <div class="kicker">اسلاید ۷ | آمادگی برای خواندن</div>
+  <h2>کشف آمادگی کودک برای خواندن</h2>
+  <p>پیش از برنامه‌ریزی آموزش خواندن، معلم باید وضعیت آمادگی کودک را بررسی کند و عوامل بازدارنده یا نیازمند توجه را بشناسد.</p>
+  <div class="grid">
+   <div class="tile"><strong>جسمی و دیداری</strong>توجه به وضعیت دید و شرایط جسمی مؤثر بر خواندن.</div>
+   <div class="tile"><strong>شنیداری</strong>بررسی توانایی شنیدن و تشخیص صداها و واژه‌ها.</div>
+   <div class="tile"><strong>ذهنی</strong>توجه به رشد ذهنی و توانایی درک و یادگیری.</div>
+   <div class="tile"><strong>عاطفی و اجتماعی</strong>توجه به رشد عاطفی، اجتماعی و تجربه‌های قبلی کودک.</div>
+  </div>
+  <p>متن پیشنهاد می‌کند معلم برای شناخت آمادگی کودک از مشاهده، همکاری خانواده و متخصصان و نیز چک‌فهرست‌ها و آزمون‌های مناسب استفاده کند.</p>
+  <div class="callout">اصل تربیتی: آموزش باید با سطح رشد و آمادگی کودک متناسب باشد؛ صرفاً یکسان بودن سن کودکان به معنای یکسان بودن آمادگی آنان نیست.</div>
+  <p class="small">مبنای این بخش: صفحات ۹۴ و ۹۵</p>
+ </section>
+
+ <section class="slide" id="s8">
+  <div class="kicker">اسلاید ۸ | گوش دادن</div>
+  <h2>مهارت گوش دادن؛ فراتر از شنیدن</h2>
+  <p>در متن، گوش دادن مهارتی معرفی می‌شود که تسلط بر آن از خواندن نیز دشوارتر است؛ زیرا کودک باید بتواند آهنگ و سرعت دریافت پیام را دنبال کند و اطلاعات شنیده‌شده را در ذهن نگه دارد و بررسی کند.</p>
+  <ul>
+   <li>گوش دادن دقیق و هدفمند به سخنان دیگران</li>
+   <li>تشخیص صداها و بخش‌های واژه‌ها</li>
+   <li>شرکت در بحث و گفت‌وگو و تبادل نظر</li>
+   <li>ارزیابی گفته‌های دیگران و پاسخ‌گویی مناسب</li>
+   <li>استفاده از شنیده‌ها در موقعیت‌های مدرسه، خانواده و اجتماع</li>
+  </ul>
+  <p>گوش دادن در موقعیت‌هایی مانند حضور در کلاس و مجامع، شنیدن سخنرانی، استفاده از رادیو و تلفن و شرکت در گفت‌وگوها کاربرد دارد.</p>
+  <p class="small">مبنای این بخش: صفحات ۹۵ و ۹۶</p>
+ </section>
+
+ <section class="slide" id="s9">
+  <div class="kicker">اسلاید ۹ | راهکارهای تقویت گوش دادن</div>
+  <h2>چگونه مهارت گوش دادن را تقویت کنیم؟</h2>
+  <p>صفحات ۹۶ و ۹۷ بر طراحی آگاهانه فعالیت‌ها و فراهم کردن محیط مناسب برای گوش دادن تأکید دارند.</p>
+  <ul>
+   <li>گوش دادن را بخشی از برنامه درسی زبان و دیگر حوزه‌های درسی قرار دهیم.</li>
+   <li>محیط کلاس را از نظر سروصدا، حرارت و چیدمان صندلی‌ها برای شنیدن مناسب کنیم.</li>
+   <li>برای گوش دادن، هدف مشخص تعیین کنیم؛ مانند یافتن پاسخ پرسش‌ها یا بازگویی نکته‌های اصلی.</li>
+   <li>از دانش‌آموز بخواهیم شنیده‌های خود را خلاصه یا بازگو کند.</li>
+   <li>برنامه‌های رادیویی و دیگر مواد شنیداری مناسب را با هدف آموزشی انتخاب کنیم.</li>
+   <li>به دانش‌آموز فرصت دهیم درباره شنیده‌ها پرسش کند و در گفت‌وگو مشارکت داشته باشد.</li>
+   <li>میزان و نوع مطالب شنیداری را با سطح رشد و تجربه قبلی کودکان متناسب کنیم.</li>
+  </ul>
+  <div class="callout">نقش معلم فقط فراهم کردن فرصت شنیدن نیست؛ باید هدف گوش دادن را روشن کند و به دانش‌آموز کمک کند شنیده‌هایش را بفهمد، ارزیابی کند و به کار ببرد.</div>
+  <p class="small">مبنای این بخش: صفحات ۹۶ و ۹۷</p>
+ </section>
+
+ <section class="slide" id="s10">
+  <div class="kicker">اسلاید ۱۰ | نوشتن</div>
+  <h2>جایگاه نوشتن در برنامه مدارس ابتدایی</h2>
+  <p>نوشتن در دوره ابتدایی فقط تمرینی برای خوش‌خطی یا ثبت تکالیف نیست؛ وسیله‌ای برای ارتباط، اظهار نظر و ثبت افکار و تجربه‌های کودک نیز به شمار می‌آید.</p>
+  <ul>
+   <li>کودکان برای نوشتن پیام‌ها، یادداشت‌ها و نوشته‌های مورد نیاز زندگی آماده می‌شوند.</li>
+   <li>تمرین نوشتن باید در موقعیت‌های واقعی و معنادار انجام شود.</li>
+   <li>در کنار درست‌نویسی و خوانایی، نوشتن در فعالیت‌هایی مانند تهیه دعوت‌نامه و یادداشت نیز تمرین می‌شود.</li>
+   <li>تمرین‌ها باید به‌تدریج و متناسب با میزان پیشرفت کودک تنظیم شوند.</li>
+   <li>دفترچه‌های تمرین و راهنمایی معلم می‌توانند به بهبود مهارت نوشتن کمک کنند.</li>
+  </ul>
+  <div class="callout">نکته آموزشی: وقتی نوشتن هدف و مخاطب مشخصی داشته باشد، کودک بهتر می‌تواند کاربرد آن را در زندگی روزمره درک کند.</div>
+  <p class="small">مبنای این بخش: صفحه ۹۸</p>
+ </section>
+
+ <section class="slide" id="s11">
+  <div class="kicker">اسلاید ۱۱ | جمع‌بندی</div>
+  <h2>جمع‌بندی فصل نهم</h2>
+  <ol>
+   <li>زبان وسیله‌ای اساسی برای ارتباط، مشارکت اجتماعی و زندگی آگاهانه است.</li>
+   <li>هدف آموزش زبان، رشد هماهنگ مهارت‌های گوش دادن، سخن گفتن، خواندن و نوشتن است.</li>
+   <li>مهارت‌های زبانی به هم پیوسته‌اند و باید در فعالیت‌های معنادار و مرتبط آموزش داده شوند.</li>
+   <li>برنامه درسی باید از منابع متنوع استفاده کند و به نیازها، تجربه‌ها و سطح رشد کودک توجه داشته باشد.</li>
+   <li>آمادگی کودک برای خواندن باید با توجه به جنبه‌های جسمی، دیداری، شنیداری، ذهنی، عاطفی و اجتماعی بررسی شود.</li>
+   <li>گوش دادن مهارتی فعال است و به هدف‌گذاری، تمرین، محیط مناسب و مشارکت دانش‌آموز نیاز دارد.</li>
+   <li>نوشتن باید در موقعیت‌های واقعی و با تمرین تدریجی آموزش داده شود.</li>
+  </ol>
+  <div class="callout"><strong>نتیجه نهایی:</strong> برنامه موفق آموزش زبان، برنامه‌ای پیوسته، هدفمند و متناسب با کودک است؛ برنامه‌ای که مهارت‌های زبانی را به زندگی واقعی و یادگیری در همه درس‌ها پیوند می‌دهد.</div>
+  <p class="small">جمع‌بندی بر اساس صفحات ۸۹ تا ۱۰۰</p>
+ </section>
+
+ <div class="navline">
+  <button class="secondary" id="prev" onclick="move(-1)">قبلی</button>
+  <span id="counter">۱ از ۱۱</span>
+  <button id="next" onclick="move(1)">بعدی</button>
+ </div>
+</main>
+<footer>
+ <div class="credit">ساخته شده توسط . MR.BMCED</div>
+</footer>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function render(){
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ document.getElementById('counter').textContent=fa(current+1)+' از '+fa(slides.length);
+ document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').disabled=current===slides.length-1;
+ document.getElementById('prev').style.opacity=current===0?'.45':'1';
+ document.getElementById('next').style.opacity=current===slides.length-1?'.45':'1';
+}
+function scrollToCurrentSlide(){
+ const target=slides[current];
+ if(!target) return;
+ const top=target.getBoundingClientRect().top + window.scrollY - 14;
+ window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+}
+function move(step){
+ const next=Math.max(0,Math.min(slides.length-1,current+step));
+ if(next===current) return;
+ current=next;render();
+ requestAnimationFrame(scrollToCurrentSlide);
+}
+function go(i){
+ current=Math.max(0,Math.min(slides.length-1,i));render();
+ requestAnimationFrame(scrollToCurrentSlide);
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(-1);if(e.key==='ArrowLeft')move(1);});
+render();
+</script>
+</body>
+  </html>
